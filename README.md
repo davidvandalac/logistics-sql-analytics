@@ -1,9 +1,5 @@
 # Proiect SGBD & Baze de Date Evoluate — Firmă de Curierat (Oracle SQL & PL/SQL)
 
-![Oracle](https://img.shields.io/badge/Database-Oracle%20SQL%20%2F%20PL%2FSQL-F80000?style=flat&logo=oracle&logoColor=white)
-![ASE CSIE](https://img.shields.io/badge/ASE%20Bucure%C8%99ti-CSIE%20(BDSA)-003366?style=flat)
-![Year](https://img.shields.io/badge/An-2026-2ea44f?style=flat)
-
 Bază de date relațională în **Oracle** pentru gestionarea operațiunilor unei firme de curierat (clienți, pachete, rute, vehicule și angajați), reunită din două etape de proiect:
 1. **SGBD Oracle (PL/SQL):** modelarea bazei de date, structuri de control, cursori impliciți și expliciți, tratarea excepțiilor, proceduri și funcții stocate.
 2. **Sisteme de Baze de Date Evoluate (Oracle SQL avansat):** interogări ierarhice (`CONNECT BY`), subcereri și agregări complexe, precum și funcții analitice (window functions).
