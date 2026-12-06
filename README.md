@@ -16,59 +16,8 @@ The system models and streamlines the core operations of a courier company:
 
 ---
 
-## Entity-Relationship Diagram
 
-```mermaid
-erDiagram
-    P_CLIENTI ||--o{ P_PACHETE : "orders"
-    P_RUTE ||--o{ P_PACHETE : "transports"
-    P_RUTE ||--o{ P_RAND_RUTE : "scheduled on"
-    P_VEHICULE ||--o{ P_RAND_RUTE : "assigned to"
-    P_VEHICULE ||--o{ P_ANGAJATI : "driven by"
-    P_ANGAJATI ||--o{ P_ANGAJATI : "manages"
-
-    P_CLIENTI {
-        NUMBER(6) id_client PK
-        VARCHAR2(20) nume
-        VARCHAR2(100) adresa
-        VARCHAR2(20) telefon
-    }
-
-    P_PACHETE {
-        NUMBER(6) id_pachet PK
-        NUMBER(4_1) greutate
-        VARCHAR2(20) stare
-        NUMBER(6) id_client FK
-        NUMBER(6) id_ruta FK
-    }
-
-    P_RUTE {
-        NUMBER(6) id_ruta PK
-        NUMBER(5_2) distanta_km
-        NUMBER(4_2) durata_ore
-        VARCHAR2(20) origine
-        VARCHAR2(20) destinatie
-    }
-
-    P_VEHICULE {
-        NUMBER(6) id_vehicul PK
-        NUMBER(6_2) capacitate_kg
-    }
-
-    P_RAND_RUTE {
-        NUMBER(6) id_ruta PK, FK
-        NUMBER(6) id_vehicul PK, FK
-    }
-
-    P_ANGAJATI {
-        NUMBER(6) id_angajat PK
-        VARCHAR2(20) nume
-        NUMBER(6) id_manager FK
-        NUMBER(6) id_vehicul FK
-    }
-```
-
----
+![Entity-Relationship Diagram](diagrama.png)
 
 ## Repository Structure
 
