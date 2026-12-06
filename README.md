@@ -1,64 +1,66 @@
-# Proiect SGBD & Baze de Date Evoluate — Firmă de Curierat (Oracle SQL & PL/SQL)
+# Courier Company Database System (Oracle SQL & PL/SQL)
 
-Bază de date relațională în **Oracle** pentru gestionarea operațiunilor unei firme de curierat (clienți, pachete, rute, vehicule și angajați), reunită din două etape de proiect:
-1. **SGBD Oracle (PL/SQL):** modelarea bazei de date, structuri de control, cursori impliciți și expliciți, tratarea excepțiilor, proceduri și funcții stocate.
-2. **Sisteme de Baze de Date Evoluate (Oracle SQL avansat):** interogări ierarhice (`CONNECT BY`), subcereri și agregări complexe, precum și funcții analitice (window functions).
+A relational database and procedural logic project built in **Oracle SQL** and **PL/SQL** for managing the operations of a courier delivery company. This repository combines database design, advanced analytical/hierarchical SQL querying, and server-side business logic (stored procedures, functions, cursors, and exception handling).
 
 ---
 
-## Descrierea domeniului
+## Overview
 
-O firmă de curierat își sistematizează informațiile pentru eficientizarea procesului de livrare prin următoarele entități:
-
-- **`p_clienti`** — datele clienților (nume, adresă de livrare, telefon).
-- **`p_pachete`** — coletele expediate, cu greutatea exprimată în kilograme, starea (`livrat` / `nelivrat`), clientul și ruta asociată.
-- **`p_rute`** — rutele prestabilite (distanța în km, durata în ore, depozitul de origine și destinația finală).
-- **`p_vehicule`** — vehiculele disponibile și capacitatea maximă de transport (kg).
-- **`p_rand_rute`** — tabelă de legătură (M:N) între rute și vehiculele alocate acestora.
-- **`p_angajati`** — angajații firmei, structura ierarhică (`id_manager`) și vehiculul atribuit (dacă există).
+The system models and streamlines the core operations of a courier company:
+- **Clients (`p_clienti`)**: Stores customer contact details and delivery addresses.
+- **Packages (`p_pachete`)**: Tracks package weights (kg), delivery status (`livrat` / `nelivrat`), assigned client, and delivery route.
+- **Routes (`p_rute`)**: Predefined delivery routes with distance (km), duration (hours), origin warehouse, and final destination.
+- **Vehicles (`p_vehicule`)**: Fleet vehicles along with their maximum load capacity (kg).
+- **Route–Vehicle Mapping (`p_rand_rute`)**: Many-to-many associative table linking routes to the vehicles operating on them.
+- **Employees (`p_angajati`)**: Company personnel, including their organizational hierarchy (`id_manager`) and assigned vehicle (`id_vehicul`), if applicable.
 
 ---
 
-## Diagrama ER
+## Entity-Relationship Diagram
 
 ```mermaid
 erDiagram
-    p_clienti ||--o{ p_pachete : "comanda"
-    p_rute ||--o{ p_pachete : "transporta"
-    p_rute ||--o{ p_rand_rute : "include"
-    p_vehicule ||--o{ p_rand_rute : "alocat_pe"
-    p_vehicule ||--o{ p_angajati : "atribuit_la"
-    p_angajati ||--o{ p_angajati : "coordoneaza"
+    P_CLIENTI ||--o{ P_PACHETE : "orders"
+    P_RUTE ||--o{ P_PACHETE : "transports"
+    P_RUTE ||--o{ P_RAND_RUTE : "scheduled on"
+    P_VEHICULE ||--o{ P_RAND_RUTE : "assigned to"
+    P_VEHICULE ||--o{ P_ANGAJATI : "driven by"
+    P_ANGAJATI ||--o{ P_ANGAJATI : "manages"
 
-    p_clienti {
+    P_CLIENTI {
         NUMBER(6) id_client PK
         VARCHAR2(20) nume
-        VARCHAR2(20) adresa
+        VARCHAR2(100) adresa
         VARCHAR2(20) telefon
     }
-    p_pachete {
+
+    P_PACHETE {
         NUMBER(6) id_pachet PK
-        VARCHAR2(20) stare
         NUMBER(4_1) greutate
+        VARCHAR2(20) stare
         NUMBER(6) id_client FK
         NUMBER(6) id_ruta FK
     }
-    p_rute {
+
+    P_RUTE {
         NUMBER(6) id_ruta PK
         NUMBER(5_2) distanta_km
         NUMBER(4_2) durata_ore
         VARCHAR2(20) origine
         VARCHAR2(20) destinatie
     }
-    p_vehicule {
+
+    P_VEHICULE {
         NUMBER(6) id_vehicul PK
         NUMBER(6_2) capacitate_kg
     }
-    p_rand_rute {
+
+    P_RAND_RUTE {
         NUMBER(6) id_ruta PK, FK
         NUMBER(6) id_vehicul PK, FK
     }
-    p_angajati {
+
+    P_ANGAJATI {
         NUMBER(6) id_angajat PK
         VARCHAR2(20) nume
         NUMBER(6) id_manager FK
@@ -68,70 +70,83 @@ erDiagram
 
 ---
 
-## Structura repository-ului
+## Repository Structure
 
 ```text
 proiect-sgbd-curierat-oracle/
-├── README.md
-├── .gitignore
+├── README.md                           # Project documentation & ER diagram
+├── .gitignore                          # Ignores Oracle logs, temp, and OS files
 └── sql/
-    ├── 00_drop_schema.sql              # Curățare tabele și subprograme (opțional)
-    ├── 01_schema.sql                   # Crearea tabelelor și a constrângerilor (DDL)
-    ├── 02_seed_data.sql                # Popularea tabelelor cu date de test (DML)
-    ├── 03_interogari_avansate.sql      # Interogări ierarhice, agregări și funcții analitice
-    ├── 04_plsql_structuri_control.sql  # Blocuri PL/SQL: IF, FOR, WHILE, CASE, LOOP
-    ├── 05_plsql_cursori.sql            # Cursori impliciți (SQL%ROWCOUNT) și expliciți
-    ├── 06_plsql_exceptii.sql           # Excepții predefinite și definite de utilizator
-    ├── 07_plsql_proceduri.sql          # Proceduri stocate + blocuri de test
-    └── 08_plsql_functii.sql            # Funcții stocate + blocuri de test
+    ├── 00_drop_schema.sql              # Optional cleanup script (drops tables & subprograms)
+    ├── 01_schema.sql                   # Clean DDL for all 6 tables, PKs, and FKs
+    ├── 02_seed_data.sql                # Sample dataset insertion + COMMIT
+    ├── 03_interogari_avansate.sql      # Hierarchical, aggregate, and analytic SQL queries
+    ├── 04_plsql_structuri_control.sql  # PL/SQL blocks: IF, CASE, FOR, WHILE, LOOP
+    ├── 05_plsql_cursori.sql            # Implicit (SQL%ROWCOUNT) and explicit cursors
+    ├── 06_plsql_exceptii.sql           # Predefined and user-defined exception handling
+    ├── 07_plsql_proceduri.sql          # Stored procedures + test execution blocks
+    └── 08_plsql_functii.sql            # Stored functions + test execution blocks
 ```
 
 ---
 
-## Funcționalități implementate
+## Key Features & Concepts Covered
 
-### 1. Interogări SQL avansate (`03_interogari_avansate.sql`)
-- **Interogări ierarhice:** organigrama angajaților cu indentare (`LEVEL`, `LPAD`, `START WITH ... CONNECT BY PRIOR`) și lanțul complet de raportare (`SYS_CONNECT_BY_PATH`).
-- **Agregări, joncțiuni și subcereri:** filtrări cu `HAVING` față de media globală, clasificări cu `CASE`, joncțiuni externe (`(+)`), verificare absență comenzi cu `NOT EXISTS`.
-- **Funcții analitice (Window Functions):** greutate cumulată globală și pe rută (`SUM() OVER`), comparație cu media rutei (`AVG() OVER (PARTITION BY ...)`), identificarea celui mai greu pachet per rută (`RANK() OVER`), medie mobilă pe vehicule (`ROWS BETWEEN 1 PRECEDING AND CURRENT ROW`) și număr cumulat de subalterni per manager (`COUNT() OVER`).
+### 1. Advanced SQL (`03_interogari_avansate.sql`)
+- **Hierarchical Queries**: Organizational tree traversal using `START WITH`, `CONNECT BY PRIOR`, `LEVEL`, `LPAD`, and `SYS_CONNECT_BY_PATH`.
+- **Aggregations, Joins & Subqueries**: `GROUP BY`, `HAVING`, scalar subqueries, outer joins, `CASE` expressions, `NVL`, and `NOT EXISTS`.
+- **Analytic / Window Functions**:
+  - Cumulative package weight (`SUM() OVER ... ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`) globally and partitioned by route.
+  - Route-level average package weight and deviation (`AVG() OVER (PARTITION BY id_ruta)`).
+  - Heaviest package per route (`RANK() OVER (PARTITION BY id_ruta ORDER BY greutate DESC)`).
+  - Moving average of vehicle capacities (`ROWS BETWEEN 1 PRECEDING AND CURRENT ROW`).
+  - Cumulative subordinate count per manager (`COUNT(*) OVER (PARTITION BY id_manager ...)`).
 
-### 2. Programare PL/SQL (`04` – `08`)
-- **Structuri de control:** `IF / ELSE`, `FOR LOOP`, `WHILE LOOP`, expresii `CASE`, `BASIC LOOP`.
-- **Cursori:** verificarea modificărilor cu `SQL%ROWCOUNT`, parcurgere cu cursori expliciți și atributele `%NOTFOUND`, `%ROWCOUNT`.
-- **Excepții:** tratarea `NO_DATA_FOUND`, `OTHERS` și a excepțiilor definite de utilizator (`fara_pachete`, `capacitate_mica`, `fara_manager`).
-- **Proceduri stocate:**
-  - `Pachete_client(p_id)` — listează pachetele și greutatea acestora pentru un client.
-  - `Actualizare_capacitate_vehicul(p_id, p_valoare)` — actualizează capacitatea unui vehicul cu validare.
-  - `Afisare_manager(p_id)` — afișează managerul direct al unui angajat.
-- **Funcții stocate:**
-  - `Afisare_nume_manager()` — parcurge toți angajații și apelează procedura `Afisare_manager`.
-  - `Calcul_greutate_pachete_client(p_id)` — returnează greutatea totală a pachetelor comandate de un client.
-  - `Numar_subalterni(p_id)` — calculează numărul de subalterni direcți ai unui angajat.
+### 2. Oracle PL/SQL (`04` – `08`)
+- **Control Structures**: Anonymous blocks demonstrating `IF-ELSE`, `CASE`, `FOR`, `WHILE`, and basic `LOOP` constructs.
+- **Cursors**: Implicit cursor attribute checking (`SQL%ROWCOUNT`) and explicit cursor processing (`OPEN`, `FETCH`, `CLOSE`, `%NOTFOUND`, `%ROWTYPE`).
+- **Exception Handling**: Handling `NO_DATA_FOUND`, `OTHERS`, and custom business exceptions (`fara_pachete`, `capacitate_mica`, `fara_manager`).
+- **Stored Procedures**:
+  - `Pachete_client(p_id)` — Lists all packages and their weights for a given client.
+  - `Actualizare_capacitate_vehicul(p_id, p_valoare)` — Updates a vehicle's load capacity with existence validation.
+  - `Afisare_manager(p_id)` — Displays the direct manager of a specified employee.
+- **Stored Functions**:
+  - `Afisare_nume_manager()` — Iterates through all employees and invokes `Afisare_manager`.
+  - `Calcul_greutate_pachete_client(p_id)` — Returns a formatted summary of a client's total package weight.
+  - `Numar_subalterni(p_id)` — Returns the number of direct subordinates for a given employee.
 
 ---
 
-## Cum se rulează proiectul
+## How to Run
 
-Proiectul este compatibil cu **Oracle SQL Developer**, **Oracle SQL*Plus** sau **Oracle Live SQL**.
+### Prerequisites
+- **Oracle Database** (11g / 12c / 19c / 21c / 23ai) or **Oracle Live SQL**
+- **Oracle SQL Developer** or **SQL*Plus**
 
-1. Deschide o conexiune într-o schemă Oracle curată (sau rulează întâi `sql/00_drop_schema.sql` dacă tabelele există deja).
-2. Activează afișarea în consolă pentru blocurile PL/SQL:
+### Execution Steps
+1. Enable console output in your SQL client to view `DBMS_OUTPUT` messages:
    ```sql
    SET SERVEROUTPUT ON;
    ```
-3. Rulează scripturile în ordinea numerotării:
-   - `sql/01_schema.sql` — creează structura tabelelor.
-   - `sql/02_seed_data.sql` — inserează datele inițiale.
-   - `sql/03_interogari_avansate.sql` — rulează interogările SQL avansate.
-   - `sql/04_plsql_structuri_control.sql` → `sql/08_plsql_functii.sql` — execută modulele PL/SQL.
+2. Run the scripts in numerical order:
+   1. `sql/01_schema.sql` — Creates all tables and constraints.
+   2. `sql/02_seed_data.sql` — Populates the database with sample data.
+   3. `sql/03_interogari_avansate.sql` — Executes the analytical and hierarchical SQL queries.
+   4. `sql/04_plsql_structuri_control.sql` through `sql/08_plsql_functii.sql` — Runs the PL/SQL blocks and compiles/tests the stored procedures and functions.
 
-> **Notă:** Scripturile `06_plsql_exceptii.sql` și `08_plsql_functii.sql` folosesc variabile de substituție (`&id_pachet`, `&id_client`, `&id_vehicul`, `&id_angajat`) pentru testare interactivă în SQL Developer / SQL*Plus. În Oracle Live SQL, înlocuiește `&...` cu o valoare numerică directă (ex. `1`, `4`, `100`).
+> **Note:** Some scripts in `06_plsql_exceptii.sql` and `08_plsql_functii.sql` use substitution variables (`&a`) to prompt for interactive input in SQL Developer / SQL*Plus.
+
+3. *(Optional)* To reset the schema and remove all created objects, run `sql/00_drop_schema.sql`.
 
 ---
 
-## Autor
+## Tech Stack
+- **Database**: Oracle Database
+- **Languages**: Oracle SQL, PL/SQL
+- **Tools**: Oracle SQL Developer, Mermaid.js
 
-**Vandalac David**  
-Academia de Studii Economice din București (ASE)  
-Facultatea de Cibernetică, Statistică și Informatică Economică (CSIE)  
-Programul: *Baze de Date — Suport pentru Afaceri*, 2026
+---
+
+## Author
+**David Vandalac**  
+Faculty of Cybernetics, Statistics and Economic Informatics (CSIE) — Bucharest University of Economic Studies (ASE)
