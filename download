@@ -1,0 +1,18 @@
+# Oracle / SQL Developer / SQL*Plus artifacts
+*.log
+*.lst
+*.trc
+*.dmp
+*.bak
+sqldeveloper.conf
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE files
+.vscode/
+.idea/
+*.swp
+*~
