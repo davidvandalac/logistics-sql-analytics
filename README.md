@@ -22,7 +22,7 @@ The system models and streamlines the core operations of a courier company:
 ## Repository Structure
 
 ```text
-proiect-sgbd-curierat-oracle/
+logistics-sql-analytics/
 ├── README.md                           # Project documentation 
 ├── .gitignore                          # Ignores Oracle logs, temp, and OS files
 ├── diagrama.png                        # ER diagram
