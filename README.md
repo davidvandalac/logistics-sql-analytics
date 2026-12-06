@@ -13,6 +13,7 @@ The system models and streamlines the core operations of a courier company:
 - **Vehicles (`p_vehicule`)**: Fleet vehicles along with their maximum load capacity (kg).
 - **Route–Vehicle Mapping (`p_rand_rute`)**: Many-to-many associative table linking routes to the vehicles operating on them.
 - **Employees (`p_angajati`)**: Company personnel, including their organizational hierarchy (`id_manager`) and assigned vehicle (`id_vehicul`), if applicable.
+  
 
 ![Entity-Relationship Diagram](diagrama.png)
 
