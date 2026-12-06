@@ -73,12 +73,7 @@ logistics-sql-analytics/
 - **Oracle Database** (11g / 12c / 19c / 21c / 23ai) or **Oracle Live SQL**
 - **Oracle SQL Developer** or **SQL*Plus**
 
-### Execution Steps
-1. Enable console output in your SQL client to view `DBMS_OUTPUT` messages:
-   ```sql
-   SET SERVEROUTPUT ON;
-   ```
-2. Run the scripts in numerical order:
+Run the scripts in numerical order:
    1. `sql/01_schema.sql` — Creates all tables and constraints.
    2. `sql/02_seed_data.sql` — Populates the database with sample data.
    3. `sql/03_interogari_avansate.sql` — Executes the analytical and hierarchical SQL queries.
@@ -86,7 +81,7 @@ logistics-sql-analytics/
 
 > **Note:** Some scripts in `06_plsql_exceptii.sql` and `08_plsql_functii.sql` use substitution variables (`&a`) to prompt for interactive input in SQL Developer / SQL*Plus.
 
-3. *(Optional)* To reset the schema and remove all created objects, run `sql/00_drop_schema.sql`.
+*(Optional)* To reset the schema and remove all created objects, run `sql/00_drop_schema.sql`.
 
 ---
 
