@@ -23,8 +23,9 @@ The system models and streamlines the core operations of a courier company:
 
 ```text
 proiect-sgbd-curierat-oracle/
-├── README.md                           # Project documentation & ER diagram
+├── README.md                           # Project documentation 
 ├── .gitignore                          # Ignores Oracle logs, temp, and OS files
+├── diagrama.png                        # ER diagram
 └── sql/
     ├── 00_drop_schema.sql              # Optional cleanup script (drops tables & subprograms)
     ├── 01_schema.sql                   # Clean DDL for all 6 tables, PKs, and FKs
