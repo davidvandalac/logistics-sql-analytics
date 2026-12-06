@@ -70,7 +70,7 @@ logistics-sql-analytics/
 ## How to Run
 
 ### Prerequisites
-- **Oracle Database** (11g / 12c / 19c / 21c / 23ai) or **Oracle Live SQL**
+- **Oracle Database** or **Oracle Live SQL**
 - **Oracle SQL Developer** or **SQL*Plus**
 
 Run the scripts in numerical order:
