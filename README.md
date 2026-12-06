@@ -88,10 +88,9 @@ Run the scripts in numerical order:
 ## Tech Stack
 - **Database**: Oracle Database
 - **Languages**: Oracle SQL, PL/SQL
-- **Tools**: Oracle SQL Developer, Mermaid.js
+- **Tools**: Oracle SQL Developer
 
 ---
 
 ## Author
 **David Vandalac**  
-Faculty of Cybernetics, Statistics and Economic Informatics (CSIE) — Bucharest University of Economic Studies (ASE)
