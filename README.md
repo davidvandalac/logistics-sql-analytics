@@ -14,7 +14,6 @@ The system models and streamlines the core operations of a courier company:
 - **Route–Vehicle Mapping (`p_rand_rute`)**: Many-to-many associative table linking routes to the vehicles operating on them.
 - **Employees (`p_angajati`)**: Company personnel, including their organizational hierarchy (`id_manager`) and assigned vehicle (`id_vehicul`), if applicable.
   
-
 ![Entity-Relationship Diagram](diagrama.png)
 
 *Relational model generated with Oracle SQL Developer Data Modeler.*
